@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "cartcounter",
+  "version": "0.1.0",
+  "name": "Cart Counter",
+  "description": "shows how many TNT minecarts that are in your inventory",
+  "authors": [
+    "fishwithchipswastaken"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/cart-counter/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "fish.cartcounter.CartCounter"
+    ]
+  },
+  "mixins": [
+    "cart-counter.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
