@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "cartcounter",
-  "version": "0.3.1",
+  "version": "0.1.0+1.21",
   "name": "Cart Counter",
   "description": "Displays TNT minecart count between health and hunger bars",
   "authors": [
@@ -20,10 +20,10 @@
     "cart-counter.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.16.0",
-    "minecraft": "1.21.4",
+    "fabricloader": ">=0.17.0",
+    "minecraft": ">=1.21",
     "java": ">=21",
     "fabric-api": "*",
-    "fzzy_config": "0.7.4-fix1+1.21.3"
+    "fzzy_config": ">=0.7.4-fix1+1.21"
   }
 }
