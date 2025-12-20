@@ -15,14 +15,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(InGameHud.class)
 public class InGameHudMixin {
 
-    private static final float TEXT_SCALE = 0.9f;
-    private static final int TEXT_Y_OFFSET = 7;
-
     @Inject(method = "render", at = @At("TAIL"))
     private void onRender(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
         MinecraftClient client = MinecraftClient.getInstance();
 
-        if (!CartCounter.enabled) {
+        if (!CartCounter.config.display.enabled.get()) {
             return;
         }
 
@@ -30,11 +27,11 @@ public class InGameHudMixin {
             return;
         }
 
-        if (client.currentScreen != null) {
+        if (client.player.isCreative() && !CartCounter.config.display.showInCreative.get()) {
             return;
         }
 
-        if (client.player.isCreative() || client.player.isSpectator()) {
+        if (client.player.isSpectator() && !CartCounter.config.display.showInSpectator.get()) {
             return;
         }
 
@@ -60,28 +57,23 @@ public class InGameHudMixin {
         int screenWidth = context.getScaledWindowWidth();
         int screenHeight = context.getScaledWindowHeight();
 
-        int centerX = screenWidth / 2;
-        int y = screenHeight - 49;
+        int baseX = (screenWidth / 2) - 8;
+        int baseY = screenHeight - 52;
 
-        int x = centerX - 8;
+        int x = baseX + (CartCounter.config.display.xOffset.get());
+        int y = baseY + CartCounter.config.display.yOffset.get();
 
         context.drawItem(Items.TNT_MINECART.getDefaultStack(), x, y);
 
         String countText = String.valueOf(count);
-
-        int color;
-        if (count >= 7) {
-            color = 0x55FF55;
-        } else if (count >= 5) {
-            color = 0xFFAA00;
-        } else {
-            color = 0xFF5555;
-        }
+        int color = CartCounter.config.getColorForCount(count);
+        float textScale = CartCounter.config.getTextScale();
+        int textYOffset = CartCounter.config.display.textYOffset.get();
 
         context.getMatrices().push();
         context.getMatrices().translate(0, 0, 200);
-        context.getMatrices().translate(x + 8, y + TEXT_Y_OFFSET, 0);
-        context.getMatrices().scale(TEXT_SCALE, TEXT_SCALE, 1.0f);
+        context.getMatrices().translate(x + 8, y + textYOffset, 0);
+        context.getMatrices().scale(textScale, textScale, 1.0f);
 
         int textWidth = client.textRenderer.getWidth(countText);
 

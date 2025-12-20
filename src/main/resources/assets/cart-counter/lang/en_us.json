@@ -1,4 +1,5 @@
 {
   "key.cartcounter.toggle": "Toggle Cart Counter",
+  "key.cartcounter.config": "Open Cart Counter Config",
   "category.cartcounter": "Cart Counter"
 }

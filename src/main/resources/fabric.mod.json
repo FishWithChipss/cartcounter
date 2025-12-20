@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "cartcounter",
-  "version": "1.0.0",
+  "version": "0.3.0",
   "name": "Cart Counter",
   "description": "Displays TNT minecart count between health and hunger bars",
   "authors": [
