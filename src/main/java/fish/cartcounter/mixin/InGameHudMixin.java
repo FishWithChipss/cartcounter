@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(InGameHud.class)
 public class InGameHudMixin {
 
-    private static final float TEXT_SCALE = 0.90f;
-    private static final int TEXT_Y_OFFSET = 8;
+    private static final float TEXT_SCALE = 0.9f;
+    private static final int TEXT_Y_OFFSET = 7;
 
     @Inject(method = "render", at = @At("TAIL"))
     private void onRender(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
@@ -61,7 +61,7 @@ public class InGameHudMixin {
         int screenHeight = context.getScaledWindowHeight();
 
         int centerX = screenWidth / 2;
-        int y = screenHeight - 45;
+        int y = screenHeight - 49;
 
         int x = centerX - 8;
 
@@ -88,7 +88,7 @@ public class InGameHudMixin {
         context.drawText(
                 client.textRenderer,
                 countText,
-                (int)(-textWidth * TEXT_SCALE / 2), // Center the scaled text
+                -textWidth / 2,
                 0,
                 color,
                 true

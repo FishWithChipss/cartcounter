@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "cartcounter",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "name": "Cart Counter",
-  "description": "shows how many TNT minecarts that are in your inventory",
+  "description": "Displays TNT minecart count between health and hunger bars",
   "authors": [
     "fishwithchipswastaken"
   ],
@@ -24,5 +24,8 @@
     "minecraft": "1.21.4",
     "java": ">=21",
     "fabric-api": "*"
+  },
+  "breaks": {
+    "totemcounter": "*"
   }
 }

@@ -1,9 +1,10 @@
 {
 	"required": true,
 	"package": "fish.cartcounter.mixin",
+    "refmap": "cart-counter-refmap.json",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"InGameHudMixin"
+      "InGameHudMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
