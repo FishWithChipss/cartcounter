@@ -39,7 +39,7 @@ public class InGameHudMixin {
         int cartCount = countTntMinecarts(player);
 
         if (cartCount > 0) {
-            renderCartCounter(context, client, cartCount);
+            renderCartCounter(context, cartCount);
         }
     }
 
@@ -53,14 +53,15 @@ public class InGameHudMixin {
         return count;
     }
 
-    private void renderCartCounter(DrawContext context, MinecraftClient client, int count) {
+    private void renderCartCounter(DrawContext context, int count) {
+        MinecraftClient client = MinecraftClient.getInstance();
         int screenWidth = context.getScaledWindowWidth();
         int screenHeight = context.getScaledWindowHeight();
 
         int baseX = (screenWidth / 2) - 8;
         int baseY = screenHeight - 52;
 
-        int x = baseX + (CartCounter.config.display.xOffset.get());
+        int x = baseX + CartCounter.config.display.xOffset.get();
         int y = baseY + CartCounter.config.display.yOffset.get();
 
         context.drawItem(Items.TNT_MINECART.getDefaultStack(), x, y);
@@ -70,10 +71,12 @@ public class InGameHudMixin {
         float textScale = CartCounter.config.getTextScale();
         int textYOffset = CartCounter.config.display.textYOffset.get();
 
-        context.getMatrices().push();
-        context.getMatrices().translate(0, 0, 200);
-        context.getMatrices().translate(x + 8, y + textYOffset, 0);
-        context.getMatrices().scale(textScale, textScale, 1.0f);
+        // get the matrix stack
+        org.joml.Matrix3x2fStack matrices = context.getMatrices();
+
+        matrices.pushMatrix();
+        matrices.translate(x + 8, y + textYOffset);
+        matrices.scale(textScale, textScale);
 
         int textWidth = client.textRenderer.getWidth(countText);
 
@@ -86,6 +89,7 @@ public class InGameHudMixin {
                 true
         );
 
-        context.getMatrices().pop();
+        matrices.popMatrix();
     }
+
 }

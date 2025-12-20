@@ -9,7 +9,7 @@
   ],
   "contact": {},
   "license": "MIT",
-  "icon": "assets/cart-counter/icon.jpg",
+  "icon": "assets/cart-counter/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": [
@@ -20,13 +20,10 @@
     "cart-counter.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.16.0",
-    "minecraft": "1.21.4",
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.8",
     "java": ">=21",
     "fabric-api": "*",
-    "fzzy_config": "0.7.4-fix1+1.21.3"
-  },
-  "breaks": {
-    "totemcounter": "*"
+    "fzzy_config": "0.7.4-fix1+1.21.6"
   }
 }
