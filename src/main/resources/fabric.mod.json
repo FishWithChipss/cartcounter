@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "cartcounter",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "name": "Cart Counter",
   "description": "Displays TNT minecart count between health and hunger bars",
   "authors": [
@@ -9,7 +9,7 @@
   ],
   "contact": {},
   "license": "MIT",
-  "icon": "assets/cart-counter/icon.png",
+  "icon": "assets/cart-counter/icon.jpg",
   "environment": "client",
   "entrypoints": {
     "client": [
@@ -23,7 +23,8 @@
     "fabricloader": ">=0.16.0",
     "minecraft": "1.21.4",
     "java": ">=21",
-    "fabric-api": "*"
+    "fabric-api": "*",
+    "fzzy_config": "0.7.4-fix1+1.21.3"
   },
   "breaks": {
     "totemcounter": "*"
