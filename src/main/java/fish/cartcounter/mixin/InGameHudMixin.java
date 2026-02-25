@@ -5,6 +5,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.hud.InGameHud;
 import net.minecraft.client.render.RenderTickCounter;
+import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Items;
 import org.spongepowered.asm.mixin.Mixin;
@@ -64,32 +65,25 @@ public class InGameHudMixin {
         int x = baseX + CartCounter.config.display.xOffset.get();
         int y = baseY + CartCounter.config.display.yOffset.get();
 
-        context.drawItem(Items.TNT_MINECART.getDefaultStack(), x, y);
-
         String countText = String.valueOf(count);
         int color = CartCounter.config.getColorForCount(count);
         float textScale = CartCounter.config.getTextScale();
         int textYOffset = CartCounter.config.display.textYOffset.get();
 
-        // get the matrix stack
-        org.joml.Matrix3x2fStack matrices = context.getMatrices();
+        context.drawItem(Items.TNT_MINECART.getDefaultStack(), x, y);
 
-        matrices.pushMatrix();
-        matrices.translate(x + 8, y + textYOffset);
-        matrices.scale(textScale, textScale);
+        MatrixStack matrices = context.getMatrices();
+        matrices.push();
+
+        float textX = x + 8;
+        float textY = y + textYOffset;
+
+        matrices.translate(textX, textY, 200);
+        matrices.scale(textScale, textScale, 1.0f);
 
         int textWidth = client.textRenderer.getWidth(countText);
+        context.drawText(client.textRenderer, countText, -textWidth / 2, 0, color, true);
 
-        context.drawText(
-                client.textRenderer,
-                countText,
-                -textWidth / 2,
-                0,
-                color,
-                true
-        );
-
-        matrices.popMatrix();
+        matrices.pop();
     }
-
 }
